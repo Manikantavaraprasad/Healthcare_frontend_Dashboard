@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tech.Care Patient Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+</head>
+<body>
+ <nav class="top-nav">
+  <div class="logo">Tech.Care</div>
+  <ul class="nav-links">
+    <li class="nav-item">Overview</li>
+    <li class="nav-item active">Patients</li>
+    <li class="nav-item">Schedule</li>
+    <li class="nav-item">Message</li>
+    <li class="nav-item">Transactions</li>
+  </ul>
+  <div class="user-info">
+    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Dr. Jose Simmons" />
+    <div class="user-text">
+      <div class="user-name">Dr. Jose Simmons</div>
+      <div class="user-title">General Practitioner</div>
+    </div>
+    <button class="settings-btn" title="Settings">⚙️</button>
+  </div>
+</nav>
+
+  <div class="container">
+    <!-- Dynamic Patient Sidebar -->
+    <aside class="sidebar">
+      <h2>Patients</h2>
+      <input type="search" placeholder="Search Patients" id="search" />
+      <ul class="patients-list" aria-label="Patient List"></ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Diagnosis History Section -->
+      <section class="diagnosis-history">
+        <h2>Diagnosis History</h2>
+
+        <div class="blood-pressure-container">
+          <div class="bp-header">
+            <h3>Blood Pressure</h3>
+            <small>Last 6 months ▼</small>
+          </div>
+          <canvas id="bpChart" height="180"></canvas>
+          <div class="blood-pressure-legend">
+            <div class="systolic-legend">
+              <span class="color-dot systolic-dot"></span>
+              <strong>Systolic</strong>
+              <span id="systolic-value">--</span>
+            </div>
+            <div class="diastolic-legend">
+              <span class="color-dot diastolic-dot"></span>
+              <strong>Diastolic</strong>
+              <span id="diastolic-value">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitals">
+          <div class="vital-card respiratory">
+            <div class="vital-icon">🫁</div>
+            <h4>Respiratory Rate</h4>
+            <p id="respiratory-rate">--</p>
+          </div>
+          <div class="vital-card temperature">
+            <div class="vital-icon">🌡️</div>
+            <h4>Temperature</h4>
+            <p id="temperature">--</p>
+          </div>
+          <div class="vital-card heart-rate">
+            <div class="vital-icon">❤️</div>
+            <h4>Heart Rate</h4>
+            <p id="heart-rate">--</p>
+            <small id="heart-rate-desc"></small>
+          </div>
+        </div>
+
+        <section class="diagnostic-list-section">
+          <h3>Diagnostic List</h3>
+          <table class="diagnostic-list">
+            <thead>
+              <tr>
+                <th>Problem/Diagnosis</th>
+                <th>Description</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="diagnostic-list-body"></tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- Right Sidebar -->
+      <aside class="right-sidebar">
+        <div class="patient-profile">
+          <img id="patient-photo" src="" alt="Patient Photo" />
+          <h2 id="patient-name"></h2>
+          <ul class="patient-info">
+            <li><strong>DOB:</strong> <span id="patient-dob"></span></li>
+            <li><strong>Gender:</strong> <span id="patient-gender"></span></li>
+            <li><strong>Phone:</strong> <span id="patient-phone"></span></li>
+            <li><strong>Emergency:</strong> <span id="patient-emergency"></span></li>
+            <li><strong>Insurance:</strong> <span id="patient-insurance"></span></li>
+          </ul>
+        </div>
+
+        <section class="lab-results-section">
+          <h3>Lab Results</h3>
+          <ul id="lab-results-list" class="lab-results-list"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
